@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VOID Study</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <!-- Header -->
+    <header class="header">
+      <div class="logo">🚀 VOID Study</div>
+      <div class="status-dot" id="statusDot"></div>
+    </header>
+
+    <!-- Tab Navigation -->
+    <nav class="tabs">
+      <button class="tab active" data-tab="summarize">📝 Summarize</button>
+      <button class="tab" data-tab="flashcards">🎴 Flashcards</button>
+      <button class="tab" data-tab="focus">🎯 Focus</button>
+      <button class="tab" data-tab="notes">📒 Notes</button>
+    </nav>
+
+    <!-- Tab Content -->
+    <main class="content">
+      <!-- Summarize Tab -->
+      <section class="tab-content active" id="summarize">
+        <div class="card">
+          <h3>📝 Page Summary</h3>
+          <p class="hint">Click the button to summarize the current page using AI</p>
+          <button class="btn primary" id="summarizeBtn">
+            <span class="btn-text">✨ AI Summarize</span>
+            <span class="btn-loading" style="display:none">⏳ Summarizing...</span>
+          </button>
+        </div>
+        
+        <div class="result" id="summaryResult" style="display:none">
+          <div class="result-header">
+            <span>Summary</span>
+            <button class="copy-btn" id="copySummary">📋 Copy</button>
+          </div>
+          <div class="result-content" id="summaryContent"></div>
+        </div>
+
+        <div class="card">
+          <h3>🎯 Key Points</h3>
+          <p class="hint">Extract main points from the page</p>
+          <button class="btn secondary" id="extractPointsBtn">Extract Points</button>
+          <div class="result" id="pointsResult" style="display:none">
+            <ul id="pointsList"></ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Flashcards Tab -->
+      <section class="tab-content" id="flashcards">
+        <div class="card">
+          <h3>🎴 Generate Flashcards</h3>
+          <p class="hint">Create flashcards from the current page content</p>
+          <button class="btn primary" id="generateCardsBtn">Generate Flashcards</button>
+        </div>
+
+        <div class="flashcards-container" id="flashcardsContainer">
+          <div class="empty-state">
+            <p>No flashcards yet</p>
+            <p class="hint">Generate flashcards from a webpage to get started!</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>📚 Your Deck</h3>
+          <p class="hint">Total cards: <span id="cardCount">0</span></p>
+          <div class="deck-actions">
+            <button class="btn small" id="shuffleDeck">🔀 Shuffle</button>
+            <button class="btn small" id="clearDeck">🗑️ Clear</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Focus Tab -->
+      <section class="tab-content" id="focus">
+        <div class="card focus-card">
+          <div class="timer-display" id="timerDisplay">
+            <span class="time">25:00</span>
+          </div>
+          <div class="timer-controls">
+            <button class="btn primary" id="startTimer">▶ Start</button>
+            <button class="btn secondary" id="pauseTimer">⏸ Pause</button>
+            <button class="btn secondary" id="resetTimer">🔄 Reset</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>⚙️ Timer Settings</h3>
+          <div class="setting">
+            <label>Focus Duration</label>
+            <select id="focusDuration">
+              <option value="15">15 minutes</option>
+              <option value="25" selected>25 minutes</option>
+              <option value="30">30 minutes</option>
+              <option value="45">45 minutes</option>
+              <option value="60">60 minutes</option>
+            </select>
+          </div>
+          <div class="setting">
+            <label>Break Duration</label>
+            <select id="breakDuration">
+              <option value="5" selected>5 minutes</option>
+              <option value="10">10 minutes</option>
+              <option value="15">15 minutes</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>📊 Today's Progress</h3>
+          <div class="stats">
+            <div class="stat">
+              <span class="stat-value" id="sessionsCompleted">0</span>
+              <span class="stat-label">Sessions</span>
+            </div>
+            <div class="stat">
+              <span class="stat-value" id="totalFocusTime">0h</span>
+              <span class="stat-label">Focus Time</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>🚫 Blocked Sites</h3>
+          <p class="hint">Sites to block during focus mode</p>
+          <div class="blocked-sites" id="blockedSites">
+            <div class="site"><input type="text" placeholder="Add site..." id="newBlockedSite"><button id="addBlockedSite">+</button></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Notes Tab -->
+      <section class="tab-content" id="notes">
+        <div class="card">
+          <h3>📝 Quick Note</h3>
+          <textarea id="quickNote" placeholder="Write a quick note..."></textarea>
+          <button class="btn primary" id="saveNote">💾 Save Note</button>
+        </div>
+
+        <div class="notes-list" id="notesList">
+          <div class="empty-state">
+            <p>No notes yet</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>📤 Export Notes</h3>
+          <button class="btn secondary" id="exportNotes">📥 Export as Text</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <span>VOID Study v1.0</span>
+      <a href="#" id="settingsLink">⚙️</a>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
